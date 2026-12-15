@@ -68,9 +68,11 @@ object Essence {
                         images.first().outerHtml()
                     }
                 } else {
-                    part.html.joinToString("\n") { elem ->
-                        elem.outerHtml()
-                    }
+                    part.html
+                        .filter { elem -> !elem.outerHtml().contains(essenceResult.description) }
+                        .joinToString("\n") { elem ->
+                            elem.outerHtml()
+                        }
                 }
             }
         return essenceResult.copy(
