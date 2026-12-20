@@ -48,6 +48,14 @@ class GermanPressTest {
     }
 
     @Test
+    fun readTagesschau5() = runTest {
+        val html = File(ClassLoader.getSystemResource("germanpress/tagesschau-story-5.html").toURI()).readTextNormalized()
+        val expected = File(ClassLoader.getSystemResource("germanpress/tagesschau-story-5_expected.html.txt").toURI()).readTextNormalized()
+        val result = Essence.extract(html)
+        assertEquals(expected, result.html)
+    }
+
+    @Test
     fun readHr1() = runTest {
         val html = File(ClassLoader.getSystemResource("germanpress/hr-story-1.html").toURI()).readTextNormalized()
         val expected = File(ClassLoader.getSystemResource("germanpress/hr-story-1_expected.html.txt").toURI()).readTextNormalized()
@@ -115,6 +123,22 @@ class GermanPressTest {
     fun readFocus5() = runTest {
         val html = File(ClassLoader.getSystemResource("germanpress/focus-story-5.html").toURI()).readTextNormalized()
         val expected = File(ClassLoader.getSystemResource("germanpress/focus-story-5_expected.html.txt").toURI()).readTextNormalized()
+        val result = Essence.extract(html)
+        assertEquals(expected, result.html)
+    }
+
+    @Test
+    fun readFocus6() = runTest {
+        val html = File(ClassLoader.getSystemResource("germanpress/focus-story-6.html").toURI()).readTextNormalized()
+        val expected = File(ClassLoader.getSystemResource("germanpress/focus-story-6_expected.html.txt").toURI()).readTextNormalized()
+        val result = Essence.extract(html)
+        assertEquals(expected, result.html)
+    }
+
+    @Test
+    fun readFocus7() = runTest {
+        val html = File(ClassLoader.getSystemResource("germanpress/focus-story-7.html").toURI()).readTextNormalized()
+        val expected = File(ClassLoader.getSystemResource("germanpress/focus-story-7_expected.html.txt").toURI()).readTextNormalized()
         val result = Essence.extract(html)
         assertEquals(expected, result.html)
     }

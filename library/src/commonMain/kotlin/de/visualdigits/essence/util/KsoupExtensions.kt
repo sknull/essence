@@ -23,6 +23,7 @@ private val tagsToRetain: List<String> = listOf(
     "a",
     "abbr",
     "b",
+    "blockquote",
     "br",
     "cite",
     "div",
