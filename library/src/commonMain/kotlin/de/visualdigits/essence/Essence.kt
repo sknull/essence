@@ -62,14 +62,18 @@ object Essence {
                     if (part.html.isNotEmpty() || images.size > 1) {
                         val elem = Element("picture")
                         elem.addChildren(*images.toTypedArray())
-                        elem.addChildren(*part.html.toTypedArray())
+                        elem.addChildren(*part.html
+                            .filter { elem ->
+                                !elem.outerHtml().contains(essenceResult.description) }
+                            .toTypedArray())
                         elem.outerHtml()
                     } else {
                         images.first().outerHtml()
                     }
                 } else {
                     part.html
-                        .filter { elem -> !elem.outerHtml().contains(essenceResult.description) }
+                        .filter { elem ->
+                            !elem.outerHtml().contains(essenceResult.description) }
                         .joinToString("\n") { elem ->
                             elem.outerHtml()
                         }
