@@ -64,7 +64,7 @@ object Essence {
                         elem.addChildren(*images.toTypedArray())
                         elem.addChildren(*part.html
                             .filter { elem ->
-                                !elem.outerHtml().contains(essenceResult.description) }
+                                !elem.text().contains(essenceResult.description) }
                             .toTypedArray())
                         elem.outerHtml()
                     } else {
@@ -73,7 +73,7 @@ object Essence {
                 } else {
                     part.html
                         .filter { elem ->
-                            !elem.outerHtml().contains(essenceResult.description) }
+                            !elem.text().contains(essenceResult.description) }
                         .joinToString("\n") { elem ->
                             elem.outerHtml()
                         }
